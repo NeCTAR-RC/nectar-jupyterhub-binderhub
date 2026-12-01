@@ -23,8 +23,8 @@
    not loaded at all.
 
    The three tags are a copy of the scripts block in JupyterHub's
-   templates/page.html (JupyterHub 5.4.6). On every k8s-hub bump, compare
-   that block in the new image with this one. #}
+   templates/page.html (JupyterHub 5.4.6). The image build checks this copy
+   against the base image and fails when they differ (check_head_scripts.py). #}
 {% block scripts %}
 <script src="{{ static_url("components/bootstrap/dist/js/bootstrap.bundle.min.js") }}" type="text/javascript" charset="utf-8"></script>
 <script src="{{ static_url("components/requirejs/require.js") }}" type="text/javascript" charset="utf-8"></script>

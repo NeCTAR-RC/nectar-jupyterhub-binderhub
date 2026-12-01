@@ -14,6 +14,11 @@ USER 1000
 # Add Nectar theme
 COPY --chown=1000 ./theme /usr/local/etc/jupyterhub/theme/
 
+# Fail the build when the theme's copy of JupyterHub's head scripts no
+# longer matches the base image (see check_head_scripts.py)
+RUN --mount=type=bind,source=check_head_scripts.py,target=/tmp/check_head_scripts.py \
+    python3 /tmp/check_head_scripts.py
+
 # Add Nectar theme config
 COPY --chown=1000 jupyterhub_config_theme.py /usr/local/etc/jupyterhub/jupyterhub_config.d/
 
