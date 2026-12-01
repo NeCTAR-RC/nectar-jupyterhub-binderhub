@@ -14,6 +14,23 @@
 <link rel="icon" href="{{ base_url }}custom/images/favicon.ico" type="image/x-icon">
 {% endblock %}
 
+{# JupyterHub's own head scripts, without js/darkmode.js.
+
+   darkmode.js switches the page to Bootstrap's dark colours when the
+   visitor's system is in dark mode, and then fails on every page: it looks
+   for the #dark-theme-toggle button of JupyterHub's navbar, which the
+   nav_bar block below replaces. This theme is light only, so the script is
+   not loaded at all.
+
+   The three tags are a copy of the scripts block in JupyterHub's
+   templates/page.html (JupyterHub 5.4.6). On every k8s-hub bump, compare
+   that block in the new image with this one. #}
+{% block scripts %}
+<script src="{{ static_url("components/bootstrap/dist/js/bootstrap.bundle.min.js") }}" type="text/javascript" charset="utf-8"></script>
+<script src="{{ static_url("components/requirejs/require.js") }}" type="text/javascript" charset="utf-8"></script>
+<script src="{{ static_url("components/jquery/dist/jquery.min.js") }}" type="text/javascript" charset="utf-8"></script>
+{% endblock scripts %}
+
 {% block nav_bar %}
   <section id="navbar" class="sticky-top">
     <!-- ARDC mega menu (web component plugin; brings its own styling). It stays

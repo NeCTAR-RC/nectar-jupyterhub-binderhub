@@ -1300,9 +1300,6 @@ nav#navbar-bottom #nav-portal .navbar-nav .nav-item.dropdown .dropdown-menu a.dr
     margin-left: auto;
   }
 }
-nav#navbar-bottom #nav-portal .navbar-nav .nav-item:has(#dark-theme-toggle) {
-  display: none; /* Hide the dark mode toggle button in the navbar */
-}
 nav#navbar-bottom #nav-portal .navbar-nav #login_widget span:first-of-type {
   display: none; /* Hide the user email in the navbar */
 }
