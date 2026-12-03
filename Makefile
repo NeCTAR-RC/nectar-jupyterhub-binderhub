@@ -1,5 +1,5 @@
 PROJECT=jupyterhub-binderhub
-REPO=registry.rc.nectar.org.au/nectar
+REPO=registry.rc.nectar.org.au/nectar-jupyterhub
 
 DESCRIBE=$(shell git describe --tags)
 IMAGE_TAG := $(if $(TAG),$(TAG),$(DESCRIBE))
